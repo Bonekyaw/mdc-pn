@@ -1,4 +1,14 @@
 node_modules
-# Keep environment variables out of version control
+dist
 
-/src/generated/prisma
+# Local SQLite database
+/data/*.db
+/data/*.db-wal
+/data/*.db-shm
+
+# Uploaded files (keep folder via .gitkeep)
+/uploads/images/*
+!/uploads/images/.gitkeep
+
+# Keep environment variables out of version control
+.env

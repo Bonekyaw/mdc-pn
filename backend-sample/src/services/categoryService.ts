@@ -1,7 +1,6 @@
-import { PrismaClient } from "../generated/prisma";
+import { queryAll } from "../db/sql";
+import type { CategoryRow } from "../db/types";
 
-const prisma = new PrismaClient();
-
-export const getAllCategories = async () => {
-  return prisma.category.findMany();
+export const getAllCategories = async (): Promise<CategoryRow[]> => {
+  return queryAll<CategoryRow>(`SELECT * FROM "Category" ORDER BY "id" ASC`);
 };

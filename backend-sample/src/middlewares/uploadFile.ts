@@ -1,24 +1,24 @@
+import fs from "fs";
+import path from "path";
 import { Request } from "express";
 import multer, { FileFilterCallback } from "multer";
 
-const fileStorage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, "uploads/images");
+const UPLOAD_DIR = path.resolve(process.cwd(), "uploads", "images");
 
-    // const ext = file.mimetype.split("/")[0];
-    // if (ext === "image") {
-    //   cb(null, "uploads/images");
-    // } else {
-    //   cb(null, "uploads/files");
-    // }
+fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+
+const fileStorage = multer.diskStorage({
+  destination: function (_req, _file, cb) {
+    fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+    cb(null, UPLOAD_DIR);
   },
-  filename: function (req, file, cb) {
+  filename: function (_req, file, cb) {
     const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
     cb(null, uniqueSuffix + "-" + file.originalname);
   },
 });
 
-const fileFilter = (req: Request, file: any, cb: FileFilterCallback) => {
+const fileFilter = (_req: Request, file: Express.Multer.File, cb: FileFilterCallback) => {
   if (
     file.mimetype === "image/png" ||
     file.mimetype === "image/jpg" ||

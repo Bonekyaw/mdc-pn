@@ -85,9 +85,7 @@ export const register = async (
         const otpData = {
           otp,
           rememberToken: token,
-          count: {
-            increment: 1,
-          },
+          count: otpCheck.count + 1,
         };
         result = await updateOtp(otpCheck.id, otpData);
       }
@@ -168,9 +166,7 @@ export const verifyOTP = [
         result = await updateOtp(otpCheck!.id, otpData);
       } else {
         const otpData = {
-          error: {
-            increment: 1,
-          },
+          error: otpCheck!.error + 1,
         };
         result = await updateOtp(otpCheck!.id, otpData);
       }
@@ -349,9 +345,7 @@ export const login = [
           result = await updateUser(user!.id, userData);
         } else {
           const userData = {
-            error: {
-              increment: 1,
-            },
+            error: user!.error + 1,
           };
           result = await updateUser(user!.id, userData);
         }

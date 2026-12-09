@@ -33,42 +33,19 @@ export const index = [
     const user = await getUserById(userId!);
     checkUser(user);
 
-    const limit = req.query.limit || 4; // Be aware of error overtaking db rows;
-    const cursor = req.query.cursor;
+    const limit = +(req.query.limit || 4);
+    const cursor = req.query.cursor ? +req.query.cursor : undefined;
+    const categoryId = req.query.category
+      ? +req.query.category
+      : undefined;
 
-    const where = req.query.category ? { categoryId: +req.query.category } : {};
-
-    const options = {
-      where,
-      take: +limit + 1,
-      skip: cursor ? 1 : 0,
-      cursor: cursor ? { id: +cursor } : undefined,
-      select: {
-        id: true,
-        brand: true,
-        title: true,
-        star: true,
-        quantity: true,
-        price: true,
-        discount: true,
-        image: true,
-        categoryId: true,
-        users: {
-          where: {
-            id: userId,
-          },
-          select: {
-            id: true,
-          },
-        },
-      },
-      orderBy: {
-        id: "desc",
-      },
-    };
-
-    const products = await getAllProducts(options);
-    const hasNextPage = products.length > +limit;
+    const products = await getAllProducts({
+      limit: limit + 1,
+      cursor,
+      categoryId,
+      userId: userId!,
+    });
+    const hasNextPage = products.length > limit;
 
     if (hasNextPage) {
       products.pop();

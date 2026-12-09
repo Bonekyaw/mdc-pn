@@ -1,9 +1,6 @@
-import { PrismaClient } from "../generated/prisma";
+import { queryOne } from "../db/sql";
+import type { UserRow } from "../db/types";
 
-const prisma = new PrismaClient();
-
-export const getUserById = async (id: number) => {
-  return prisma.user.findUnique({
-    where: { id }, // { phone }
-  });
+export const getUserById = async (id: number): Promise<UserRow | undefined> => {
+  return queryOne<UserRow>(`SELECT * FROM "User" WHERE "id" = ?`, [id]);
 };
